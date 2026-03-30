@@ -12,7 +12,6 @@ namespace TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.DateFunctions
     {
         private static readonly int MinArgumentCount = 1;
         private static readonly int MaxArgumentCount = 2;
-
         private static readonly string FuncName = "EOMONTH";
         private static readonly string OutputType = TSqlDomainAttributes.Types.Date;
 
@@ -20,14 +19,19 @@ namespace TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.DateFunctions
         {
         }
 
-        // TODO : respect optional second argument
         public override bool ValidateArgumentValues(CallSignature<EndOfMonthArgs> call)
         {
             return ValidationScenario
                 .For("DATE_VALUE", call.RawArgs[0], call.Context)
                 .When(ArgumentIsValue.Validate)
                 .And(ArgumentIsValidDateTime.Validate)
-                .Then(d => call.ValidatedArgs.DateValue = d);
+                .Then(d => call.ValidatedArgs.DateValue = d)
+            && (call.RawArgs.Count < 2
+                || ValidationScenario
+                    .For("MONTH_TO_ADD", call.RawArgs[1], call.Context)
+                    .When(ArgumentIsValue.Validate)
+                    .And(ArgumentIsValidInt.Validate)
+                    .Then(n => call.ValidatedArgs.MonthToAdd = n));
         }
 
         protected override string DoEvaluateResultType(CallSignature<EndOfMonthArgs> call) => OutputType;
@@ -40,14 +44,32 @@ namespace TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.DateFunctions
                 return value;
             }
 
-            if (call.ValidatedArgs.DateValue.IsNull)
+            if (call.ValidatedArgs.DateValue.IsNull || call.ValidatedArgs.MonthToAdd?.IsNull == true)
             {
                 return call.ResultTypeHandler.ValueFactory.NewNull(call.Context.NewSource.Node);
             }
 
-            var newDate = GetLastDayOfMonth(call.ValidatedArgs.DateValue.Value);
+            if (call.ValidatedArgs.MonthToAdd?.IsPreciseValue == false)
+            {
+                return value;
+            }
 
-            return value.ChangeTo(newDate, call.Context.NewSource);
+            try
+            {
+                var inputDate = call.ValidatedArgs.DateValue.Value;
+                if (call.ValidatedArgs.MonthToAdd != null)
+                {
+                    inputDate = inputDate.AddMonths(call.ValidatedArgs.MonthToAdd.Value);
+                }
+
+                var newDate = GetLastDayOfMonth(inputDate);
+                return value.ChangeTo(newDate, call.Context.NewSource);
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                call.Context.ArgumentOutOfRange("MONTH_TO_ADD");
+                return value;
+            }
         }
 
         private static DateTime GetLastDayOfMonth(DateTime date)
@@ -59,6 +81,8 @@ namespace TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.DateFunctions
         public sealed class EndOfMonthArgs
         {
             public SqlDateTimeValue DateValue { get; set; }
+
+            public SqlIntTypeValue MonthToAdd { get; set; }
         }
     }
 }
