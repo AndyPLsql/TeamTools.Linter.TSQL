@@ -1,6 +1,8 @@
 ﻿using NUnit.Framework;
+using System.Linq;
 using TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.DateFunctions;
 using TeamTools.TSQL.ExpressionEvaluator.TypeHandling;
+using TeamTools.TSQL.ExpressionEvaluator.Violations;
 using TeamTools.TSQL.LinterTests.Routines.ExpressionEvaluator;
 
 namespace TeamTools.TSQL.ExpressionEvaluatorTests.Tests.Functions.DateFunctions
@@ -51,6 +53,29 @@ namespace TeamTools.TSQL.ExpressionEvaluatorTests.Tests.Functions.DateFunctions
             Assert.That(res, Is.InstanceOf<SqlDateOnlyValue>());
             Assert.That((res as SqlDateOnlyValue).Value.Month, Is.EqualTo(2));
             Assert.That((res as SqlDateOnlyValue).Value.Day, Is.EqualTo(29));
+        }
+
+        [Test]
+        public void Test_EndOfMonth_AppliesOptionalMonthToAdd()
+        {
+            var res = func.Evaluate(ArgFactory.MakeListOfValues(MakeDateTime("2024-01-15"), MakeInt(1)), Context);
+
+            Assert.That(res, Is.Not.Null);
+            Assert.That(res.IsPreciseValue, Is.True);
+            Assert.That(res, Is.InstanceOf<SqlDateOnlyValue>());
+            Assert.That((res as SqlDateOnlyValue).Value.Year, Is.EqualTo(2024));
+            Assert.That((res as SqlDateOnlyValue).Value.Month, Is.EqualTo(2));
+            Assert.That((res as SqlDateOnlyValue).Value.Day, Is.EqualTo(29));
+        }
+
+        [Test]
+        public void Test_EndOfMonth_AcceptsSecondArgumentWithoutArgumentCountViolation()
+        {
+            var res = func.Evaluate(ArgFactory.MakeListOfValues(MakeDateTime("2024-01-15"), MakeInt(-1)), Context);
+
+            Assert.That(res, Is.Not.Null);
+            Assert.That(res, Is.InstanceOf<SqlDateOnlyValue>());
+            Assert.That(Violations.Violations.OfType<InvalidNumberOfArgumentsViolation>().Count(), Is.EqualTo(0));
         }
     }
 }

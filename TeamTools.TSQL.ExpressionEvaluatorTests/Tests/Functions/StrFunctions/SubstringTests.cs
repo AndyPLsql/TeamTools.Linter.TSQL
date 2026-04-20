@@ -1,7 +1,9 @@
 ﻿using NUnit.Framework;
+using System.Linq;
 using TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.StrFunctions;
 using TeamTools.TSQL.ExpressionEvaluator.TypeHandling;
 using TeamTools.TSQL.ExpressionEvaluator.Values;
+using TeamTools.TSQL.ExpressionEvaluator.Violations;
 
 namespace TeamTools.TSQL.LinterTests.Routines.ExpressionEvaluator
 {
@@ -74,6 +76,21 @@ namespace TeamTools.TSQL.LinterTests.Routines.ExpressionEvaluator
             Assert.That(res.IsPreciseValue, Is.True);
             Assert.That(res, Is.InstanceOf<SqlStrTypeValue>());
             Assert.That((res as SqlStrTypeValue).Value, Is.EqualTo(""));
+        }
+
+        [TestCase(0, 3, "AB")]
+        [TestCase(-2, 3, "")]
+        public void Test_Substring_StartLessThanOne_AdjustsAccordingToSqlServer(int startPos, int length, string expected)
+        {
+            var res = func.Evaluate(ArgFactory.MakeListOfValues(str, MakeInt(startPos), MakeInt(length)), Context);
+
+            Assert.That(res, Is.Not.Null);
+            Assert.That(res.IsNull, Is.False);
+            Assert.That(res.IsPreciseValue, Is.True);
+            Assert.That(res, Is.InstanceOf<SqlStrTypeValue>());
+            Assert.That((res as SqlStrTypeValue).Value, Is.EqualTo(expected));
+            Assert.That(Violations.Violations.OfType<InvalidArgumentViolation>().Count(), Is.EqualTo(0));
+            Assert.That(Violations.Violations.OfType<ArgumentOutOfRangeViolation>().Count(), Is.EqualTo(0));
         }
     }
 }

@@ -1,7 +1,9 @@
 ﻿using NUnit.Framework;
+using System.Linq;
 using TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.StrFunctions;
 using TeamTools.TSQL.ExpressionEvaluator.TypeHandling;
 using TeamTools.TSQL.ExpressionEvaluator.Values;
+using TeamTools.TSQL.ExpressionEvaluator.Violations;
 
 namespace TeamTools.TSQL.LinterTests.Routines.ExpressionEvaluator
 {
@@ -88,6 +90,23 @@ namespace TeamTools.TSQL.LinterTests.Routines.ExpressionEvaluator
             Assert.That(res, Is.InstanceOf<SqlIntTypeValue>());
 
             Assert.That((res as SqlIntTypeValue).Value, Is.EqualTo(10));
+        }
+
+        [TestCase(0)]
+        [TestCase(-2)]
+        public void Test_CharIndex_StartLessThanOne_StartsFromBeginning(int startPos)
+        {
+            var pos = Factory.NewLiteral("INT", startPos.ToString(), default);
+
+            var res = func.Evaluate(ArgFactory.MakeListOfValues(chr, str, pos), Context);
+
+            Assert.That(res, Is.Not.Null);
+            Assert.That(res.IsNull, Is.False);
+            Assert.That(res.IsPreciseValue, Is.True);
+            Assert.That(res, Is.InstanceOf<SqlIntTypeValue>());
+            Assert.That((res as SqlIntTypeValue).Value, Is.EqualTo(4));
+            Assert.That(Violations.Violations.OfType<InvalidArgumentViolation>().Count(), Is.EqualTo(0));
+            Assert.That(Violations.Violations.OfType<ArgumentOutOfRangeViolation>().Count(), Is.EqualTo(0));
         }
     }
 }

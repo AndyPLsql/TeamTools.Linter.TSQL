@@ -33,7 +33,7 @@ namespace TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.StrFunctions
                   || ValidationScenario
                     .For("START", call.RawArgs[2], call.Context)
                     .When(ArgumentIsValue.Validate)
-                    .And(ArgumentIsValidInt.ValidatePositiveInt)
+                    .And(ArgumentIsValidInt.Validate)
                     .Then(i => call.ValidatedArgs.StartPos = i));
         }
 

@@ -1,4 +1,5 @@
-﻿using TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.ArgumentDto;
+﻿using System;
+using TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.ArgumentDto;
 using TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.ArgumentValidators;
 using TeamTools.TSQL.ExpressionEvaluator.Evaluation;
 using TeamTools.TSQL.ExpressionEvaluator.Routines;
@@ -47,12 +48,13 @@ namespace TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.Abstractions
             // taking minimum start position
             int startValue = start?.IsPreciseValue ?? false ? start.Value : start?.EstimatedSize.Low ?? 0;
 
-            // TODO : actually SUBSTRING in TSQL supports negative start and evaluates
-            // result for start = -1 and length = 3 as first char of the source string
-            if (startValue <= 0 && start?.EstimatedSize.High > 0)
+            if (startValue < 1)
             {
-                // unknown INT low bound is negative but we may assume that actually
-                // intent was to provide something zero-based
+                if (start?.IsPreciseValue ?? false)
+                {
+                    lenValue = Math.Max(startValue + lenValue - 1, 0);
+                }
+
                 startValue = 1;
             }
 
@@ -147,7 +149,7 @@ namespace TeamTools.TSQL.ExpressionEvaluator.BuiltInFunctions.Abstractions
                 || ValidationScenario
                     .For("START", call.RawArgs[startParam], call.Context)
                     .When(ArgumentIsValue.Validate)
-                    .And(ArgumentIsValidInt.ValidatePositiveInt)
+                    .And(ArgumentIsValidInt.Validate)
                     .Then(i => call.ValidatedArgs.Start = i));
         }
 
