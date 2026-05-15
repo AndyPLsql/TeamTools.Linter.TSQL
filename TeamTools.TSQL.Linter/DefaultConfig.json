@@ -122,6 +122,9 @@
         "AM0740:ALTER_DROP_NEEDS_SCHEMA": "warning",
         "AM0836:COLUMNS_UPDATED": "hint",
 
+        "BS0001:ANALIT_REQUIRES_IDANALITTYPE": "hint",
+        "BS0002:PRICE_REQUIRES_IDPRICETYPE": "hint",
+
         "RD0123:UNUSED_VARIABLE": "hint",
         "RD0156:REDUNDANT_OPTION_SWITCH": "warning",
         "RD0185:DEFAULT_NULL": "warning",

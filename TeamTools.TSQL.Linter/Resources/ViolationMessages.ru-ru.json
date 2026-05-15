@@ -552,6 +552,9 @@
         "CS0992:WAITFOR_STMT_TIMEOUT": "WAITFOR используется без TIMEOUT",
         "CS0993:FLOAT_VARIABLE": "Возможна потеря точности при использовании переменных типа FLOAT",
         "CS0994:FLOAT_COLUMN": "Возможна потеря точности при использовании столбцов типа FLOAT",
-        "CS0995:FLOAT_WITH_NON_FLOAT": "Смешивание точных типов с FLOAT или REAL"
+        "CS0995:FLOAT_WITH_NON_FLOAT": "Смешивание точных типов с FLOAT или REAL",
+
+        "BS0001:ANALIT_REQUIRES_IDANALITTYPE": "Источник Analit не отфильтрован по IDAnalitType",
+        "BS0002:PRICE_REQUIRES_IDPRICETYPE": "Источник t_Price не отфильтрован по IDPriceType"
     }
 }
