@@ -552,6 +552,9 @@
         "CS0992:WAITFOR_STMT_TIMEOUT": "WAITFOR conversation without timeout limit",
         "CS0993:FLOAT_VARIABLE": "Loss of precision is possible when FLOAT type variables is used",
         "CS0994:FLOAT_COLUMN": "Loss of precision is possible when FLOAT type columns is used",
-        "CS0995:FLOAT_WITH_NON_FLOAT": "Mixing accurate type with FLOAT or REAL"
+        "CS0995:FLOAT_WITH_NON_FLOAT": "Mixing accurate type with FLOAT or REAL",
+
+        "BS0001:ANALIT_REQUIRES_IDANALITTYPE": "Analit source missing IDAnalitType filter",
+        "BS0002:PRICE_REQUIRES_IDPRICETYPE": "t_Price source missing IDPriceType filter"
     }
 }
