@@ -555,6 +555,11 @@
         "CS0995:FLOAT_WITH_NON_FLOAT": "Mixing accurate type with FLOAT or REAL",
 
         "BS0001:ANALIT_REQUIRES_IDANALITTYPE": "Analit source missing IDAnalitType filter",
-        "BS0002:PRICE_REQUIRES_IDPRICETYPE": "t_Price source missing IDPriceType filter"
+        "BS0002:PRICE_REQUIRES_IDPRICETYPE": "t_Price source missing IDPriceType filter",
+        "BS0003:ANALITHISTORY_REQUIRES_IDANALITTYPE": "AnalitHistory source missing IDAnalitType filter",
+        "BS0004:ANALITHISTORY_REQUIRES_IDANALITCOLUMNS": "AnalitHistory source missing IDAnalitColumns filter",
+        "BS0005:ANALITHISTORY_REQUIRES_IDANALIT": "AnalitHistory source missing IDAnalit filter",
+        "BS0006:ANALITHISTORY_REQUIRES_IDFIRM_IDSTRUCTS": "AnalitHistory source missing IDFirm/IDStructs filters",
+        "BS0007:ANALITHISTORY_REQUIRES_PERIOD": "AnalitHistory source missing DateFrom/DateTo period filter"
     }
 }
