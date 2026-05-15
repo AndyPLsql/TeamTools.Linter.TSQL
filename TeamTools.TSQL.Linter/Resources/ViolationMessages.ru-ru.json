@@ -167,6 +167,7 @@
         "RD0944:EXISTS_INSTEAD_OF_COUNT": "Использование COUNT вместо [NOT] EXISTS",
         "RD0945:REDUNDANT_GRANT": "Избыточное указание прав конкретного объекта, когда права выданы на уровне схемы",
         "RD0983:CURSOR_FETCHED_VAR_UNUSED": "Извлекаемое из курсора значение не используется",
+        "RD0984:LEFT_JOIN_UNUSED": "Источник LEFT JOIN не используется",
 
         "PF0130:ROWVERSION_UNIQUE": "Индекс по столбцу ROWVERSION / TIMESTAMP не отмечен как уникальны",
         "PF0140:TRIGGER_EXIT_ON_NO_ROWS": "Выход при ROWCOUNT=0 не реализован",

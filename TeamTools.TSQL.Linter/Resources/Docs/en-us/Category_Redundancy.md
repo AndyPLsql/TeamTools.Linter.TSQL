@@ -53,5 +53,6 @@
 | [RD0944](./RD0944.md) | [NOT] EXISTS is preferred over COUNT predicate
 | [RD0945](./RD0945.md) | Redundant permission on specific object when schema granted/denied
 | [RD0983](./RD0983.md) | Variable is fetched from cursor but never used
+| [RD0984](./RD0984.md) | LEFT JOIN source is not used
 
 [To docs homepage](./readme.md)

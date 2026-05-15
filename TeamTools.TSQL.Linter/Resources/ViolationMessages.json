@@ -167,6 +167,7 @@
         "RD0944:EXISTS_INSTEAD_OF_COUNT": "[NOT] EXISTS is preferred over COUNT predicate",
         "RD0945:REDUNDANT_GRANT": "Redundant permission on specific object when schema granted/denied",
         "RD0983:CURSOR_FETCHED_VAR_UNUSED": "Variable is fetched from cursor but never used",
+        "RD0984:LEFT_JOIN_UNUSED": "LEFT JOIN source is not used",
 
         "PF0130:ROWVERSION_UNIQUE": "ROWVERSION / TIMESTAMP index not marked as unique",
         "PF0140:TRIGGER_EXIT_ON_NO_ROWS": "Exit if ROWCOUNT=0 not implemented",
