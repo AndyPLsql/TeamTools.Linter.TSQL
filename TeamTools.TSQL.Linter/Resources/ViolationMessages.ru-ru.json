@@ -555,6 +555,11 @@
         "CS0995:FLOAT_WITH_NON_FLOAT": "Смешивание точных типов с FLOAT или REAL",
 
         "BS0001:ANALIT_REQUIRES_IDANALITTYPE": "Источник Analit не отфильтрован по IDAnalitType",
-        "BS0002:PRICE_REQUIRES_IDPRICETYPE": "Источник t_Price не отфильтрован по IDPriceType"
+        "BS0002:PRICE_REQUIRES_IDPRICETYPE": "Источник t_Price не отфильтрован по IDPriceType",
+        "BS0003:ANALITHISTORY_REQUIRES_IDANALITTYPE": "Источник AnalitHistory не отфильтрован по IDAnalitType",
+        "BS0004:ANALITHISTORY_REQUIRES_IDANALITCOLUMNS": "Источник AnalitHistory не отфильтрован по IDAnalitColumns",
+        "BS0005:ANALITHISTORY_REQUIRES_IDANALIT": "Источник AnalitHistory не отфильтрован по IDAnalit",
+        "BS0006:ANALITHISTORY_REQUIRES_IDFIRM_IDSTRUCTS": "Источник AnalitHistory не отфильтрован по IDFirm/IDStructs",
+        "BS0007:ANALITHISTORY_REQUIRES_PERIOD": "Источник AnalitHistory не отфильтрован по периоду DateFrom/DateTo"
     }
 }
