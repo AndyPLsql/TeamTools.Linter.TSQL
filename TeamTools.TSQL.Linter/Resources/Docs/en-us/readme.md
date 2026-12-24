@@ -11,6 +11,7 @@ Linter supports compatibility levels from 100 till 170. Required compatibility l
 | **[VU*](./Category_Vulnerability.md)** |Vulnerability
 | **[DE*](./Category_Deprecation.md)** |Deprecation
 | **[AM*](./Category_Ambiguity.md)** |Ambiguity
+| **[BS*](./Category_Business.md)** |Business
 | **[RD*](./Category_Redundancy.md)** |Redundancy
 | **[PF*](./Category_Performance.md)** |Performance
 | **[MA*](./Category_Maintainability.md)** |Maintainability
