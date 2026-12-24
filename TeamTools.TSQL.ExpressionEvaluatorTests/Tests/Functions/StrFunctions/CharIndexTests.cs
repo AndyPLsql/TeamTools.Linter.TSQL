@@ -111,5 +111,22 @@ namespace TeamTools.TSQL.LinterTests.Routines.ExpressionEvaluator
             // search is performed frome the string start in this case
             Assert.That((res as SqlIntTypeValue).Value, Is.EqualTo(4));
         }
+
+        [TestCase(0)]
+        [TestCase(-2)]
+        public void Test_CharIndex_StartLessThanOne_StartsFromBeginning(int startPos)
+        {
+            var pos = Factory.NewLiteral("INT", startPos.ToString(), default);
+
+            var res = func.Evaluate(ArgFactory.MakeListOfValues(chr, str, pos), Context);
+
+            Assert.That(res, Is.Not.Null);
+            Assert.That(res.IsNull, Is.False);
+            Assert.That(res.IsPreciseValue, Is.True);
+            Assert.That(res, Is.InstanceOf<SqlIntTypeValue>());
+            Assert.That((res as SqlIntTypeValue).Value, Is.EqualTo(4));
+            Assert.That(Violations.Violations.OfType<InvalidArgumentViolation>().Count(), Is.EqualTo(0));
+            Assert.That(Violations.Violations.OfType<ArgumentOutOfRangeViolation>().Count(), Is.EqualTo(0));
+        }
     }
 }

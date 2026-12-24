@@ -1,3 +1,5 @@
 ﻿SELECT FORMAT(@var, 'C')
 
 SET @bar = DATEPART(DAY, @dt)
+
+SELECT EOMONTH(@dt, 1)
